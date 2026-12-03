@@ -3,6 +3,7 @@
 import { getCollection } from 'astro:content';
 import KontaktCta from './KontaktCta.astro';
 import { kancelarija, advokati, telefonLink } from '../data/kancelarija';
+import { putevi } from '../data/putevi';
 
 interface Props {
 	en?: boolean;
@@ -44,7 +45,7 @@ const t = en
 	: {
 			eyebrow: `Advokatska kancelarija · ${kancelarija.grad}`,
 			h1: 'Pravo u službi vašeg poslovanja',
-			lede: 'Spajamo pravo i poslovanje: jasni i praktični saveti koji vam pomažu da rastete, a ne samo da izbegnete rizik.',
+			lede: 'Jasni i praktični pravni saveti za privredna društva, preduzetnike i fizička lica.',
 			upoznajte: 'Upoznajte nas',
 			pozovite: `Pozovite: ${telefon}`,
 			oNamaEyebrow: 'O nama',
@@ -70,9 +71,9 @@ const brzo = [
 	{ tekst: 'Osnivam privredno društvo', href: '/oblasti/privredno-pravo/' },
 	{ tekst: 'Treba mi ugovor ili pregled ugovora', href: '/oblasti/trgovinsko-pravo/' },
 	{ tekst: 'Dobio sam otkaz', href: '/oblasti/radno-pravo/' },
-	{ tekst: 'Kupujem ili izdajem stan', href: '/oblasti/nepokretnosti/' },
 	{ tekst: 'Neko mi duguje novac', href: '/oblasti/naplata-potrazivanja/' },
-	{ tekst: 'Pozvan sam u policiju', href: '/oblasti/krivicno-pravo/' },
+	{ tekst: 'Stigla mi je tužba', href: '/oblasti/parnicni-postupci/' },
+	{ tekst: 'Treba nam lice za zaštitu podataka', href: '/oblasti/zastita-podataka-o-licnosti/' },
 ];
 
 // Engleski: usluge za strane klijente (stranice oblasti postoje samo na srpskom)
@@ -80,12 +81,11 @@ const services = [
 	{ title: 'Company formation', text: 'Setting up an LLC (doo) or a branch office, registration with the Serbian Business Registers Agency (APR), founding acts and shareholder agreements.' },
 	{ title: 'Commercial contracts', text: 'Distribution, cooperation, lease and sale agreements, drafted in English and Serbian side by side.' },
 	{ title: 'Bank accounts and KYC', text: 'Preparing documents for opening corporate and personal bank accounts, beneficial ownership, apostille and certified translations.' },
-	{ title: 'Real estate', text: 'Due diligence before purchase, sale and lease agreements, notarisation and registration in the cadastre.' },
 	{ title: 'Data protection', text: 'Compliance with the Serbian Personal Data Protection Act (largely modelled on the GDPR): privacy policies, records of processing, processor agreements and appointing a representative in Serbia.' },
 	{ title: 'Employment', text: 'Employment contracts, internal rules and terminations for foreign employers in Serbia.' },
 	{ title: 'Disputes and debt collection', text: 'Representation before Serbian courts in commercial, employment and civil disputes, and enforcement of claims.' },
 	{ title: 'Tax procedures', text: 'Representation before the Tax Administration, objections to audit reports and appeals.' },
-	{ title: 'Criminal and misdemeanour defence', text: 'Defence from the first police interview, and representation in misdemeanour proceedings.' },
+	{ title: 'IT and digital business', text: 'Contracts and legal support for tech companies: service providers, hosting, liability and data on digital platforms.' },
 ];
 ---
 
@@ -104,10 +104,26 @@ const services = [
 			<p class="eyebrow">{t.eyebrow}</p>
 			<h1>{t.h1}</h1>
 			<p class="lede">{t.lede}</p>
-			<div class="btn-row">
-				<a class="btn" href="#o-nama">{t.upoznajte}</a>
-				<a class="btn btn-ghost" href={telefonLink}>{t.pozovite}</a>
-			</div>
+			{en ? (
+				<div class="btn-row">
+					<a class="btn" href="#o-nama">{t.upoznajte}</a>
+					<a class="btn btn-ghost" href={telefonLink}>{t.pozovite}</a>
+				</div>
+			) : (
+				<>
+					<p class="izbor-pitanje">Obraćate nam se kao:</p>
+					<div class="izbor">
+						{[putevi.privreda, putevi.gradjani].map((p) => (
+							<a class="izbor-kartica" href={p.putanja}>
+								<strong>{p.kartica}</strong>
+								<span>{p.karticaTekst}</span>
+								<span class="izbor-strelica" aria-hidden="true">→</span>
+							</a>
+						))}
+					</div>
+					<p class="izbor-poziv">ili nas odmah <a href={telefonLink}>pozovite: {telefon}</a></p>
+				</>
+			)}
 		</div>
 	</div>
 </section>
@@ -193,7 +209,7 @@ const services = [
 					{brzo.map((b, i) => <li data-reveal style={`--i: ${i % 3}`}><a href={b.href}>{b.tekst}<span aria-hidden="true">→</span></a></li>)}
 				</ul>
 
-				<h3 class="sub" data-reveal>Sve oblasti rada</h3>
+				<h3 class="sub" data-reveal>Oblasti rada</h3>
 				<div class="cards">
 					{osnovne.map((o, i) => (
 						<a class="card" data-reveal style={`--i: ${i % 3}`} href={`/oblasti/${o.id}/`}>
@@ -279,6 +295,8 @@ const services = [
 	.hero-text > :nth-child(2) { animation-delay: 0.25s; }
 	.hero-text > :nth-child(3) { animation-delay: 0.45s; }
 	.hero-text > :nth-child(4) { animation-delay: 0.6s; }
+	.hero-text > :nth-child(5) { animation-delay: 0.7s; }
+	.hero-text > :nth-child(6) { animation-delay: 0.8s; }
 	@keyframes hero-ulaz {
 		from { opacity: 0; transform: translate3d(0, 24px, 0); }
 		to { opacity: 1; transform: none; }
@@ -292,6 +310,18 @@ const services = [
 	.hero .btn-ghost { background: transparent; color: #fff; border-color: rgba(255, 255, 255, 0.6); }
 	.hero .btn-ghost:hover { background: rgba(255, 255, 255, 0.1); border-color: #fff; color: #fff; }
 	.hero :focus-visible { outline-color: #fff; }
+	.izbor-pitanje { color: #c9d4e3; font-weight: 600; margin-bottom: 0.8rem; }
+	.izbor { display: grid; gap: 0.8rem; }
+	@media (min-width: 40rem) { .izbor { grid-template-columns: repeat(2, 1fr); } }
+	.izbor-kartica { position: relative; display: flex; flex-direction: column; gap: 0.3rem; padding: 1.2rem 3rem 1.2rem 1.3rem; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.45); border-radius: 12px; color: #fff; text-decoration: none; backdrop-filter: blur(4px); transition: background 0.15s, border-color 0.15s; }
+	.izbor-kartica strong { font-size: 1.1rem; }
+	.izbor-kartica span { color: #d5dde8; font-size: 0.95rem; }
+	.izbor-kartica .izbor-strelica { position: absolute; right: 1.2rem; top: 50%; transform: translateY(-50%); color: #fff; font-size: 1.2rem; transition: transform 0.15s; }
+	.izbor-kartica:hover { background: #fff; border-color: #fff; color: var(--accent); }
+	.izbor-kartica:hover span { color: var(--muted); }
+	.izbor-kartica:hover .izbor-strelica { color: var(--accent); transform: translate(3px, -50%); }
+	.izbor-poziv { margin: 1.2rem 0 0; color: #c9d4e3; }
+	.izbor-poziv a { color: #fff; font-weight: 600; }
 
 	/* O nama */
 	.about { display: grid; gap: 1.5rem; }
@@ -319,6 +349,8 @@ const services = [
 	.lawyer h3 { font-size: 1.45rem; margin: 0; }
 	.role { color: var(--accent); font-weight: 600; margin: 0 0 0.9rem; }
 	.lawyer-text a { font-weight: 600; text-decoration: none; }
+
+	/* Iz naše prakse */
 
 	/* Upitnik */
 	.quick { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }

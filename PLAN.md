@@ -45,9 +45,12 @@ Posebno proveriti ove konkretne tvrdnje:
 | `naknada-stete.md` | Zastarelost 3 godine od saznanja, a najkasnije 5 godina od nastanka štete |
 | `zastita-podataka-o-licnosti.md` | Prijava povrede podataka Povereniku u roku od 72 sata; primena zakona na strane rukovaoce i obaveza predstavnika u Srbiji; odnos sa GDPR-om |
 | `bankarska-uskladjenost.md` | Dokumenta za otvaranje računa firme sa stranim osnivačem (apostil, sudski tumač) |
+| `it-pravo.md`, `zastita-potrosaca.md` | Nove stranice: da li želite da ih predstavljate i da li spisak usluga odgovara praksi |
+| `nepokretnosti.md` | Kupoprodaja i zakup su u pregledu prakse označeni kao [NESIGURNO]; potvrditi |
+| `krivicno-pravo.md`, `prekrsajno-pravo.md`, `medijsko-pravo.md`, `udruzenja.md`, `javne-nabavke.md` | Pregled prakse ih ocenjuje kao retke ili bez potvrđenog iskustva; odlučiti da li ostaju na sajtu |
 | sve ostale | Opšti tekst i spisak usluga: da li zaista radite sve što piše? |
 
-- [ ] Pročitane i ispravljene sve stranice oblasti (16)
+- [ ] Pročitane i ispravljene sve stranice oblasti (18)
 - [ ] Pročitana početna strana, Advokati, Kontakt i stranica na engleskom (`/en/`)
 
 ### Pravila struke (Advokati)
@@ -105,6 +108,7 @@ Ideje za početak:
 - [ ] Upis u imenik Advokatske komore i poslovne imenike, sa **istim** nazivom, adresom i telefonom svuda
 - [ ] Više stranica na engleskom, posebna za svaku glavnu uslugu za strance
 - [ ] Kontakt forma na sajtu (Sveta; traži malu serversku funkciju i politiku privatnosti)
+- [ ] Vratiti deo „Iz naše prakse“ na početnu, sa specifičnijim primerima (npr. zemljište pretvoreno u javni put, poreska obaveza sa elementom inostranosti, zdravstveni razlozi zaposlenog). Skinut 25. 11. 2026 jer su primeri bili previše uopšteni; stari tekstovi su u `src/data/kancelarija.ts`. Pre objave proveriti pravila Komore o oglašavanju.
 - [ ] Jednom mesečno pogledati Search Console: koje pretrage dovode ljude, i o tome pisati sledeće članke
 
 ---

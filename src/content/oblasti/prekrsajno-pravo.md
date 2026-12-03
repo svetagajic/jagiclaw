@@ -2,15 +2,15 @@
 naziv: Prekršajno pravo
 naslov: Advokat za prekršaje u Beogradu
 seoNaslov: Advokat za prekršaje i prekršajne naloge, Beograd | JagicLaw
-opis: "Prekršajni nalozi, saobraćajni prekršaji, kazneni poeni i zastupanje pred prekršajnim sudom. Advokatska kancelarija JagicLaw, Beograd."
+opis: "Prekršajni nalozi, saobraćajni prekršaji, kazneni poeni i zastupanje pred prekršajnim sudom."
 kratko: Prekršajni nalozi, saobraćajni prekršaji i postupci pred prekršajnim sudom.
-grupa: osnovna
-redosled: 9
+grupa: dodatna
+redosled: 16
 usluge:
   - Procena prekršajnog naloga i zahtev za sudsko odlučivanje
   - Zastupanje pred prekršajnim sudom
-  - Saobraćajni prekršaji, kazneni poeni i zaštitne mere
-  - Prekršaji iz poslovanja privrednih društava (inspekcijski nadzor, poreski i carinski prekršaji)
+  - { za: gradjani, tekst: "Saobraćajni prekršaji, kazneni poeni i zaštitne mere" }
+  - { za: privreda, tekst: "Prekršaji iz poslovanja privrednih društava (inspekcijski nadzor, poreski i carinski prekršaji)" }
   - Žalbe na presude prekršajnog suda
 faq:
   - pitanje: Dobio sam prekršajni nalog. Koliko imam vremena?
@@ -19,6 +19,24 @@ faq:
     odgovor: "Ako smatrate da prekršaj niste učinili ili da postoje nepravilnosti u nalogu, da. Ali imajte u vidu da sud, ako vas proglasi odgovornim, može izreći punu kaznu i troškove postupka. Zato je dobro da nalog pre odluke pogleda advokat."
 ---
 
-Prekršaji izgledaju sitno dok se ne saberu: kazneni poeni, zabrana upravljanja vozilom, upis u registar neplaćenih kazni ili, za privredna društva, kazne za pravno lice i odgovorno lice istovremeno. Rokovi su kratki, često samo 8 dana.
+<div data-za="gradjani">
 
-Pregledamo nalog ili zahtev za pokretanje postupka i kažemo vam da li ima smisla da se borite. Ako ima, zastupamo vas pred prekršajnim sudom. Za privredna društva pratimo i prekršajne postupke koji proističu iz inspekcijskog nadzora.
+Prekršaji izgledaju sitno dok se ne saberu: kazneni poeni, zabrana upravljanja vozilom ili upis u registar neplaćenih kazni.
+
+</div>
+
+<div data-za="privreda">
+
+Za privredna društva prekršaj često znači kaznu istovremeno i za pravno lice i za odgovorno lice.
+
+</div>
+
+Rokovi su kratki, često samo 8 dana.
+
+Pregledamo nalog ili zahtev za pokretanje postupka i kažemo vam da li ima smisla da se borite. Ako ima, zastupamo vas pred prekršajnim sudom.
+
+<div data-za="privreda">
+
+Za privredna društva pratimo i prekršajne postupke koji proističu iz inspekcijskog nadzora.
+
+</div>

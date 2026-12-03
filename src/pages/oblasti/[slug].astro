@@ -15,6 +15,10 @@ const { naziv, naslov, seoNaslov, opis, usluge, faq } = oblast.data;
 const { Content } = await render(oblast);
 const ostale = oblasti.filter((o) => o.id !== oblast.id);
 
+// Stavke za samo jednu grupu (privreda ili gradjani). Ako ih ima, prikazuje se prekidač.
+const stavke = usluge.map((u) => (typeof u === 'string' ? { tekst: u, za: undefined } : u));
+const imaPodelu = stavke.some((u) => u.za) || faq.some((f) => f.za);
+
 const schema: object[] = [
 	{
 		'@context': 'https://schema.org',
@@ -39,6 +43,19 @@ if (faq.length) schema.push(faqSchema(faq));
 ---
 
 <Base title={seoNaslov} description={opis} schema={schema}>
+	{imaPodelu && (
+		<script is:inline>
+			// Pre prikaza strane: ko je izabrao grupu (na početnoj ili ovde), odmah vidi samo svoj sadržaj.
+			(function () {
+				var izbor = new URLSearchParams(location.search).get('za');
+				try {
+					if (izbor === 'privreda' || izbor === 'gradjani') localStorage.setItem('za', izbor);
+					else izbor = localStorage.getItem('za');
+				} catch (e) {}
+				if (izbor === 'privreda' || izbor === 'gradjani') document.documentElement.setAttribute('data-za-izbor', izbor);
+			})();
+		</script>
+	)}
 	<section class="area-hero">
 		<div class="wrap">
 			<nav class="crumbs" aria-label="Putanja">
@@ -47,6 +64,14 @@ if (faq.length) schema.push(faqSchema(faq));
 			<p class="eyebrow">{naziv}</p>
 			<h1>{naslov}</h1>
 			<p class="lede">{opis}</p>
+			{imaPodelu && (
+				<div class="za-prekidac" role="group" aria-label="Prikaži sadržaj za">
+					<span class="za-labela">Prikaži za:</span>
+					<button type="button" data-izbor="">Sve</button>
+					<button type="button" data-izbor="privreda">Privredna društva</button>
+					<button type="button" data-izbor="gradjani">Fizička lica</button>
+				</div>
+			)}
 			<div class="btn-row">
 				<a class="btn" href={telefonLink}>Pozovite: {kancelarija.telefon}</a>
 				<a class="btn btn-ghost" href="/kontakt/">Pošaljite upit</a>
@@ -61,7 +86,7 @@ if (faq.length) schema.push(faqSchema(faq));
 		<aside class="services">
 			<h2>Šta radimo</h2>
 			<ul class="checks">
-				{usluge.map((u) => <li>{u}</li>)}
+				{stavke.map((u) => <li data-za={u.za}>{u.tekst}</li>)}
 			</ul>
 		</aside>
 	</section>
@@ -72,7 +97,7 @@ if (faq.length) schema.push(faqSchema(faq));
 				<h2>Česta pitanja</h2>
 				<div class="faq">
 					{faq.map((f) => (
-						<details>
+						<details data-za={f.za}>
 							<summary>{f.pitanje}</summary>
 							<p>{f.odgovor}</p>
 						</details>
@@ -94,7 +119,37 @@ if (faq.length) schema.push(faqSchema(faq));
 	</section>
 </Base>
 
+<script>
+	// Prekidač "Prikaži za": pamti izbor i sakriva sadržaj druge grupe.
+	const dugmad = document.querySelectorAll<HTMLButtonElement>('.za-prekidac button');
+	const oznaci = () => {
+		const izbor = document.documentElement.getAttribute('data-za-izbor') || '';
+		dugmad.forEach((d) => d.setAttribute('aria-pressed', String(d.dataset.izbor === izbor)));
+	};
+	dugmad.forEach((d) =>
+		d.addEventListener('click', () => {
+			const izbor = d.dataset.izbor || '';
+			if (izbor) document.documentElement.setAttribute('data-za-izbor', izbor);
+			else document.documentElement.removeAttribute('data-za-izbor');
+			try {
+				if (izbor) localStorage.setItem('za', izbor);
+				else localStorage.removeItem('za');
+			} catch (e) {}
+			oznaci();
+		}),
+	);
+	oznaci();
+</script>
+
 <style>
+	:global(html[data-za-izbor='privreda'] [data-za='gradjani']),
+	:global(html[data-za-izbor='gradjani'] [data-za='privreda']) { display: none; }
+	.za-prekidac { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-bottom: 1.75rem; }
+	.za-labela { font-size: 0.9rem; color: var(--muted); margin-right: 0.25rem; }
+	.za-prekidac button { font: inherit; font-size: 0.95rem; font-weight: 500; padding: 0.5rem 1rem; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: var(--ink); cursor: pointer; transition: border-color 0.15s, background 0.15s, color 0.15s; }
+	.za-prekidac button:hover { border-color: var(--accent); color: var(--accent); }
+	.za-prekidac button[aria-pressed='true'] { background: var(--accent); border-color: var(--accent); color: #fff; }
+
 	.area-hero { padding-block: 2.5rem 3.5rem; border-bottom: 1px solid var(--line); background: linear-gradient(180deg, var(--surface), #fff); }
 	@media (min-width: 48rem) { .area-hero { padding-block: 3.5rem 4.5rem; } }
 	.area-hero h1 { max-width: 20ch; }

@@ -1,27 +1,25 @@
 ---
-naziv: Nepokretnosti
-naslov: Advokat za kupoprodaju i zakup nepokretnosti
-seoNaslov: Advokat za kupovinu stana i nepokretnosti, Beograd | JagicLaw
-opis: "Kupoprodaja i zakup stanova, provera nepokretnosti, solemnizacija, izvršne klauzule i eksproprijacija. Advokatska kancelarija JagicLaw, Beograd."
-kratko: Kupoprodaja i zakup stanova, solemnizacija, izvršne klauzule, eksproprijacija.
-grupa: osnovna
-redosled: 4
+naziv: Nepokretnosti i imovinski sporovi
+naslov: Advokat za nepokretnosti i imovinske sporove
+seoNaslov: Advokat za nepokretnosti i eksproprijaciju, Beograd | JagicLaw
+opis: "Imovinski sporovi, provera vlasništva i katastra, kupoprodaja i zakup, kao i faktička eksproprijacija i naknada za zauzeto zemljište."
+kratko: Imovinski sporovi, provera vlasništva, kupoprodaja i zakup, faktička eksproprijacija.
+grupa: dodatna
+redosled: 8
 usluge:
-  - Provera pravnog statusa nepokretnosti pre kupovine (katastar, tereti, uknjižba)
-  - Izrada predugovora i ugovora o kupoprodaji
-  - Priprema ugovora za solemnizaciju kod javnog beležnika
-  - Ugovori o zakupu stanova i poslovnog prostora sa izvršnom klauzulom
-  - Upis prava u katastar
-  - "Eksproprijacija i faktička eksproprijacija: naknada za oduzetu nepokretnost"
+  - Imovinskopravni sporovi
+  - Analiza vlasništva i pravnog statusa nepokretnosti
+  - Analiza katastarske dokumentacije
+  - Ugovori o kupoprodaji i priprema za solemnizaciju kod javnog beležnika
+  - Ugovori o zakupu stanova i poslovnog prostora
+  - Naknada za zemljište zauzeto za javni put ili drugu javnu namenu (faktička eksproprijacija)
 faq:
-  - pitanje: Da li ugovor o kupovini stana mora da overi javni beležnik?
+  - pitanje: Da li ugovor o kupovini nepokretnosti mora da overi javni beležnik?
     odgovor: "Da. Ugovor o prometu nepokretnosti mora biti solemnizovan, odnosno potvrđen kod javnog beležnika, inače ne proizvodi pravno dejstvo. Advokat pre toga proverava nepokretnost i priprema ugovor koji štiti vaše interese, a javni beležnik ga potvrđuje."
-  - pitanje: Šta je izvršna klauzula u ugovoru o zakupu?
-    odgovor: "To je odredba kojom zakupac pristaje da se ugovor, ako ne plati zakupninu ili se ne iseli po isteku zakupa, može izvršiti bez sudskog spora. Da bi važila, ugovor mora biti solemnizovan kod javnog beležnika."
-  - pitanje: Država mi je zauzela zemljište, a eksproprijacija nikad nije sprovedena. Šta mogu da uradim?
-    odgovor: "To je takozvana faktička eksproprijacija. Vlasnik ima pravo na naknadu i u tom slučaju, a ostvaruje ga tužbom. Pre tužbe proveravamo katastarsku i urbanističku dokumentaciju i procenjujemo visinu naknade."
+  - pitanje: Ko ima pravo na naknadu ako je privatno zemljište iskorišćeno za javni put?
+    odgovor: "Vlasnik zemljišta. Kada se privatno zemljište koristi za javni put ili drugu javnu namenu, a eksproprijacija nikada nije sprovedena, reč je o takozvanoj faktičkoj eksproprijaciji. Vlasnik i tada ima pravo na naknadu i ostvaruje ga tužbom. Pre tužbe proveravamo katastarske podatke i vlasništvo i utvrđujemo ko je odgovoran, jer je pravilno označavanje tuženog jedno od ključnih pitanja u ovim sporovima."
 ---
 
-Kupovina stana je za većinu ljudi najveća kupovina u životu, a greške se ne vide odmah: teret koji nije prijavljen, prodavac koji nije jedini vlasnik, objekat koji nije legalizovan. Pre nego što uplatite kaparu, proveravamo nepokretnost i dokumentaciju, i pišemo ugovor koji vas štiti ako nešto pođe po zlu.
+Pomažemo da imovinska pitanja rešite sigurno. Proveravamo vlasništvo, pravni status nepokretnosti i katastarsku dokumentaciju, pripremamo ugovore o kupoprodaji za solemnizaciju kod javnog beležnika i ugovore o zakupu, a zastupamo vas i u imovinskopravnim sporovima.
 
-Za vlasnike koji izdaju stanove i poslovni prostor pripremamo ugovore o zakupu sa izvršnom klauzulom. Zastupamo i vlasnike čije su nepokretnosti oduzete eksproprijacijom ili faktički zauzete bez naknade.
+Zastupamo i vlasnike čije je zemljište zauzeto za javni put ili drugu javnu namenu bez sprovedene eksproprijacije i bez naknade. U ovim sporovima mnogo zavisi od pripreme: analize katastarskih podataka i vlasništva i pravilnog utvrđivanja ko odgovara za naknadu.

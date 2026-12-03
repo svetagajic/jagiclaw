@@ -1,0 +1,102 @@
+---
+// Strana jednog puta (privredna društva ili fizička lica). Tekstovi su u src/data/putevi.ts.
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import KontaktCta from './KontaktCta.astro';
+import { putevi } from '../data/putevi';
+
+interface Props {
+	koji: 'privreda' | 'gradjani';
+}
+const { koji } = Astro.props;
+const put = putevi[koji];
+const drugi = putevi[koji === 'privreda' ? 'gradjani' : 'privreda'];
+
+const sve = await getCollection('oblasti');
+const oblasti = put.oblasti
+	.map((id) => sve.find((o) => o.id === id))
+	.filter((o): o is NonNullable<typeof o> => Boolean(o));
+---
+
+<Base title={put.seoNaslov} description={put.opis}>
+	<section class="section">
+		<div class="wrap">
+			<div class="section-head" data-reveal>
+				<p class="eyebrow">{put.eyebrow}</p>
+				<h1>{put.naslov}</h1>
+				<p class="lede">{put.uvod}</p>
+			</div>
+
+			<ul class="quick">
+				{put.situacije.map((s, i) => (
+					<li data-reveal style={`--i: ${i % 3}`}>
+						<a href={`${s.href}?za=${koji}`}>{s.tekst}<span aria-hidden="true">→</span></a>
+					</li>
+				))}
+			</ul>
+		</div>
+	</section>
+
+	{'stalnaPodrska' in put && (
+		<section class="section section-dark">
+			<div class="wrap stalna">
+				<div data-reveal="left">
+					<p class="eyebrow">{put.stalnaPodrska.eyebrow}</p>
+					<h2>{put.stalnaPodrska.naslov}</h2>
+					<p class="stalna-uvod">{put.stalnaPodrska.uvod}</p>
+				</div>
+				<div data-reveal>
+					<ul class="checks">
+						{put.stalnaPodrska.stavke.map((s) => <li>{s}</li>)}
+					</ul>
+					<p class="stalna-zakljucak">{put.stalnaPodrska.zakljucak}</p>
+					<a class="btn" href="/kontakt/">Dogovorite razgovor</a>
+				</div>
+			</div>
+		</section>
+	)}
+
+	<section class="section section-surface">
+		<div class="wrap">
+			<div class="section-head" data-reveal>
+				<p class="eyebrow">Oblasti rada</p>
+				<h2>Čime vam možemo pomoći</h2>
+			</div>
+			<div class="cards">
+				{oblasti.map((o, i) => (
+					<a class="card" data-reveal style={`--i: ${i % 3}`} href={`/oblasti/${o.id}/?za=${koji}`}>
+						<h3>{o.data.naziv}</h3>
+						<p>{o.data.kratko}</p>
+						<span class="more">Saznajte više →</span>
+					</a>
+				))}
+			</div>
+			<p class="drugi" data-reveal>
+				Niste {koji === 'privreda' ? 'privredno društvo ni preduzetnik' : 'fizičko lice'}?
+				<a href={drugi.putanja}>Pogledajte stranu {koji === 'privreda' ? 'za fizička lica' : 'za privredna društva'} →</a>
+			</p>
+		</div>
+	</section>
+
+	<KontaktCta />
+</Base>
+
+<style>
+	.quick { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }
+	@media (min-width: 40rem) { .quick { grid-template-columns: repeat(2, 1fr); } }
+	@media (min-width: 64rem) { .quick { grid-template-columns: repeat(3, 1fr); } }
+	.quick a { display: flex; justify-content: space-between; align-items: center; gap: 1rem; height: 100%; padding: 1rem 1.2rem; background: #fff; border: 1px solid var(--line); border-radius: 12px; color: var(--ink); text-decoration: none; font-weight: 500; transition: border-color 0.15s, color 0.15s; }
+	.quick a span { color: var(--accent); transition: transform 0.15s; }
+	.quick a:hover { border-color: var(--accent); color: var(--accent); }
+	.quick a:hover span { transform: translateX(3px); }
+	.drugi { margin-top: 2.5rem; color: var(--muted); }
+	.section-dark { background: var(--footer); color: #c9d4e3; }
+	.section-dark h2 { color: #fff; }
+	.section-dark .eyebrow { color: #9fb3cf; }
+	.section-dark .btn { background: #fff; border-color: #fff; color: var(--accent); }
+	.section-dark .btn:hover { background: var(--accent-soft); border-color: var(--accent-soft); color: var(--accent-hover); }
+	.stalna { display: grid; gap: 2.5rem; }
+	@media (min-width: 60rem) { .stalna { grid-template-columns: 1fr 1.1fr; gap: 4rem; align-items: start; } }
+	.stalna-uvod { font-size: 1.1rem; }
+	.stalna-zakljucak { margin: 1.5rem 0; }
+</style>
