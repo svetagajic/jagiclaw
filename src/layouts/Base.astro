@@ -1,5 +1,6 @@
 ---
 import '@fontsource-variable/inter';
+import '../styles/proba-boje.css'; // PROBA šarenog izgleda, vidi uputstvo u fajlu
 import { kancelarija, telefonLink, emailLink } from '../data/kancelarija';
 
 interface Props {
@@ -28,7 +29,7 @@ const nav = en
 const jezikLink = en ? { href: '/', label: 'SR', title: 'Srpski' } : { href: '/en/', label: 'EN', title: 'English' };
 ---
 
-<html lang={en ? 'en' : 'sr-Latn'}>
+<html lang={en ? 'en' : 'sr-Latn'} class="boje">
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
