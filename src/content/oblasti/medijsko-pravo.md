@@ -1,7 +1,7 @@
 ---
 naziv: Medijsko pravo i prava ličnosti
 naslov: Zaštita prava ličnosti i sporovi sa medijima
-seoNaslov: Advokat za medijsko pravo i prava ličnosti, Beograd | JagicLaw
+seoNaslov: Advokat za medijsko pravo i prava ličnosti, Beograd | Jagić Law
 opis: "Neovlašćeno korišćenje lika i imena, objave koje vređaju ugled i sporovi sa medijima."
 kratko: Neovlašćeno korišćenje lika i sporovi sa medijima.
 grupa: dodatna

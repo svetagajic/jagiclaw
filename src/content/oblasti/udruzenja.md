@@ -1,7 +1,7 @@
 ---
 naziv: Udruženja i neprofitni sektor
 naslov: Osnivanje i registracija udruženja
-seoNaslov: Osnivanje udruženja i statuti, Beograd | JagicLaw
+seoNaslov: Osnivanje udruženja i statuti, Beograd | Jagić Law
 opis: "Osnivanje i registracija udruženja u APR, izrada statuta i pravna podrška neprofitnim organizacijama."
 kratko: Osnivanje i registracija udruženja, statuti i pravna podrška.
 grupa: dodatna

@@ -8,8 +8,8 @@ export const kancelarija = {
 	// Kada sve bude pregledano, stavite `true`.
 	vidljivZaPretrazivace: false,
 
-	naziv: 'JagicLaw',
-	punNaziv: 'Advokatska kancelarija JagicLaw',
+	naziv: 'Jagić Law',
+	punNaziv: 'Advokatska kancelarija Jagić Law',
 	url: 'https://jagiclaw.rs',
 	grad: 'Beograd',
 
@@ -33,7 +33,7 @@ export const kancelarija = {
 		naslov: 'Kancelarija okrenuta poslovanju',
 		tekst: [
 			'Mi smo Luka Jagić i Damjan Jagić, advokati iz Beograda. Verujemo da advokat ne treba da bude neko koga zovete tek kada je problem već nastao, već neko sa kim se savetujete pre nego što donesete važnu odluku.',
-			'Zato radimo blisko sa našim klijentima: društvima, preduzetnicima i građanima. Svaki predmet vodimo zajedno, od prvog razgovora do kraja. Iza nas je deset godina advokatske prakse, a kao mlad tim od dvoje advokata svakom predmetu posvećujemo punu pažnju.',
+			'Zato radimo blisko sa našim klijentima: društvima, preduzetnicima i građanima. Svaki predmet vodimo zajedno i lično, pa uvek znate ko radi na njemu. Iza nas je deset godina advokatske prakse, a kao mlad tim od dva advokata svakom predmetu možemo da se posvetimo.',
 		],
 	},
 
@@ -41,18 +41,18 @@ export const kancelarija = {
 	pogledi: [
 		{
 			naslov: 'Pravo treba da služi poslu',
-			tekst: 'Pravni savet vredi onoliko koliko pomaže da posao ide dalje. Pre nego što kažemo šta je rizično, pitamo šta želite da postignete, pa tražimo put da to uradite bezbedno.',
+			tekst: 'Pravni savet vredi onoliko koliko pomaže vašem poslovanju. Pre nego što kažemo šta je rizično, pitamo šta želite da postignete, pa tražimo put da to uradite bezbedno.',
 		},
 		{
 			naslov: 'Jasno, bez pravničkog jezika',
-			tekst: 'Svaki dokument koji potpisujete treba da razumete. Objašnjavamo jednostavno i dajemo konkretnu preporuku, a ne spisak mogućnosti.',
+			tekst: 'Svaki dokument koji potpisujete trebalo bi da razumete. Objašnjavamo jednostavno i dajemo konkretnu preporuku, a ne spisak mogućnosti.',
 		},
 		{
 			naslov: 'Bolje sprečiti nego voditi spor',
-			tekst: 'Najjeftiniji spor je onaj koji se nikad ne desi. Zato se trudimo oko dobrih ugovora i jasnih pravila pre nego što problem nastane.',
+			tekst: 'Najjeftiniji spor je onaj do kog nikada ne dođe. Zato se trudimo oko dobrih ugovora i jasnih pravila pre nego što problem nastane.',
 		},
 		{
-			naslov: 'Uz klijenta kroz ceo život posla',
+			naslov: 'Uz vas u svakoj fazi poslovanja',
 			tekst: 'Od osnivanja privrednog društva, preko svakodnevnog poslovanja, do rasta i novih tržišta. Kada poznajemo vaš posao, savet je brži i bolji.',
 		},
 	],
@@ -62,13 +62,13 @@ export const kancelarija = {
 		naslov: 'A law office focused on business',
 		tekst: [
 			'We are Luka Jagić and Damjan Jagić, attorneys at law in Belgrade. We believe a lawyer should not be someone you call only once a problem has arisen, but someone you consult before you make an important decision.',
-			'That is why we work closely with our clients: companies, entrepreneurs and individuals. We handle every matter together, from the first conversation to the end. We bring ten years of legal practice, and as a young team of two attorneys we give every matter our full attention.',
+			'That is why we work closely with our clients: companies, entrepreneurs and individuals. We handle every matter together and personally, so you always know who is working on it. We bring ten years of legal practice, and as a young team of two attorneys we can devote ourselves to every matter.',
 		],
 	},
 	poglediEn: [
 		{
 			naslov: 'Law should serve business',
-			tekst: 'Legal advice is worth as much as it helps your business move forward. Before we tell you what is risky, we ask what you want to achieve, and then find a safe way to get there.',
+			tekst: 'Legal advice is only as good as the help it gives your business. Before we tell you what is risky, we ask what you want to achieve, and then find a safe way to get there.',
 		},
 		{
 			naslov: 'Clear, without legal jargon',
@@ -79,7 +79,7 @@ export const kancelarija = {
 			tekst: 'The cheapest dispute is the one that never happens. That is why we put the work into good contracts and clear rules before a problem arises.',
 		},
 		{
-			naslov: 'With you through the life of your business',
+			naslov: 'With you at every stage of your business',
 			tekst: 'From incorporation, through day-to-day operations, to growth and new markets. When we know your business, our advice is faster and better.',
 		},
 	],
@@ -144,12 +144,10 @@ export const advokati = [
 		foto: '/advokati/luka-jagic.jpg',
 		kratko: '10 godina prakse u privrednom, radnom i IT pravu i zaštiti podataka o ličnosti.',
 		bio: [
-			'Luka je advokat sa 10 godina prakse u privrednom, radnom i IT pravu i zaštiti podataka o ličnosti. Savetuje startape i etablirane kompanije, domaće i strane, tako da pravna strategija prati poslovne ciljeve klijenta i vodi ka praktičnim rešenjima.',
-			'U svom radu spaja pravo i poslovanje: pomaže klijentima da reše složena pravna pitanja i da pri tom unaprede svoje poslovne interese.',
+			'Luka je advokat sa 10 godina prakse u privrednom, radnom i IT pravu i zaštiti podataka o ličnosti. Savetuje startape i društva sa dužim poslovanjem, domaća i strana, i daje praktične savete koji uzimaju u obzir njihove poslovne ciljeve.',
 		],
 		bioEn: [
-			'Luka is an attorney with 10 years of practice across corporate, labour, IT and data protection matters. He advises startups and established companies, both domestic and international, aligning legal strategy with business goals to deliver practical, outcome-driven solutions.',
-			'He creates synergy between business and law, helping clients navigate complex legal issues while advancing their commercial interests.',
+			'Luka is an attorney with 10 years of practice across corporate, labour, IT and data protection matters. He advises startups and established companies, both domestic and international, and gives practical advice that takes their business goals into account.',
 		],
 	},
 	{
@@ -160,12 +158,12 @@ export const advokati = [
 		foto: '/advokati/damjan-jagic.jpg',
 		kratko: 'Osnivanje i organizacija privrednih društava, poslovni ugovori i usklađenost poslovanja.',
 		bio: [
-			'Damjan je advokat koji radi na osnivanju i organizaciji privrednih društava, poslovnim ugovorima i propisima koji se tiču svakodnevnog poslovanja privrednih društava. Prati klijente kroz osnivanje društva i u daljem radu, sa fokusom na rast poslovanja i smanjenje pravnih rizika.',
-			'Komunikativan je i okrenut klijentu. Trudi se da razume ciljeve svakog klijenta i da mu pruži jasnu i praktičnu pravnu podršku za njihovo ostvarenje.',
+			'Damjan je advokat koji radi na osnivanju i organizaciji privrednih društava, poslovnim ugovorima i propisima koji se tiču svakodnevnog poslovanja privrednih društava. Klijentima pomaže od osnivanja društva do svakodnevnog usklađivanja sa propisima, sa ciljem da se rizici spreče na vreme.',
+			'Trudi se da razume šta svaki klijent želi da postigne i daje jasne i praktične savete.',
 		],
 		bioEn: [
-			'Damjan is an attorney working on corporate structuring, commercial agreements and the regulatory requirements of day-to-day business operations. He supports clients throughout company setup and ongoing compliance, with a focus on scalability and risk mitigation.',
-			'He is communicative and client-oriented, with a proactive approach focused on understanding each client’s objectives and providing clear, practical legal support.',
+			'Damjan is an attorney working on corporate structuring, commercial agreements and the regulatory requirements of day-to-day business operations. He supports clients from company formation through ongoing compliance, with a focus on preventing risk.',
+			'He takes the time to understand what each client wants to achieve and gives clear, practical advice.',
 		],
 	},
 ];

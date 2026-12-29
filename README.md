@@ -1,6 +1,6 @@
-# JagicLaw
+# Jagić Law
 
-Sajt advokatske kancelarije JagicLaw (advokati Luka Jagić i Damjan Jagić, Beograd).
+Sajt advokatske kancelarije Jagić Law (advokati Luka Jagić i Damjan Jagić, Beograd).
 Cilj: da nas ljudi i firme nađu preko Google-a i AI asistenata i da se jave nama.
 
 Napravljen u [Astro](https://astro.build), objavljuje se na Vercel-u.

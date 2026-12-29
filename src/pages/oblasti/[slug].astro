@@ -4,6 +4,7 @@ import Base from '../../layouts/Base.astro';
 import KontaktCta from '../../components/KontaktCta.astro';
 import { kancelarija, telefonLink } from '../../data/kancelarija';
 import { faqSchema } from '../../data/schema';
+import { situacije } from '../../data/situacije';
 
 export async function getStaticPaths() {
 	const oblasti = (await getCollection('oblasti')).sort((a, b) => a.data.redosled - b.data.redosled);
@@ -11,13 +12,14 @@ export async function getStaticPaths() {
 }
 
 const { oblast, oblasti } = Astro.props;
-const { naziv, naslov, seoNaslov, opis, usluge, faq } = oblast.data;
+const { naziv, naslov, seoNaslov, opis, usluge, rizici, faq } = oblast.data;
 const { Content } = await render(oblast);
+const mojeSituacije = Object.entries(situacije).filter(([, s]) => s.oblast === oblast.id);
 const ostale = oblasti.filter((o) => o.id !== oblast.id);
 
-// Stavke za samo jednu grupu (privreda ili gradjani). Ako ih ima, prikazuje se prekidač.
+// Stavke za samo jednu grupu (privreda ili gradjani). Skrivaju se kada posetilac dođe sa kartice za drugu grupu.
 const stavke = usluge.map((u) => (typeof u === 'string' ? { tekst: u, za: undefined } : u));
-const imaPodelu = stavke.some((u) => u.za) || faq.some((f) => f.za);
+const imaPodelu = stavke.some((u) => u.za) || faq.some((f) => f.za) || rizici.some((r) => r.za);
 
 const schema: object[] = [
 	{
@@ -45,14 +47,10 @@ if (faq.length) schema.push(faqSchema(faq));
 <Base title={seoNaslov} description={opis} schema={schema}>
 	{imaPodelu && (
 		<script is:inline>
-			// Pre prikaza strane: ko je izabrao grupu (na početnoj ili ovde), odmah vidi samo svoj sadržaj.
+			// Ko dođe sa kartice za jednu grupu (?za=privreda ili ?za=gradjani) vidi samo svoj sadržaj. Inače se vidi sve.
 			(function () {
-				var izbor = new URLSearchParams(location.search).get('za');
-				try {
-					if (izbor === 'privreda' || izbor === 'gradjani') localStorage.setItem('za', izbor);
-					else izbor = localStorage.getItem('za');
-				} catch (e) {}
-				if (izbor === 'privreda' || izbor === 'gradjani') document.documentElement.setAttribute('data-za-izbor', izbor);
+				var za = new URLSearchParams(location.search).get('za');
+				if (za === 'privreda' || za === 'gradjani') document.documentElement.setAttribute('data-za-izbor', za);
 			})();
 		</script>
 	)}
@@ -64,13 +62,22 @@ if (faq.length) schema.push(faqSchema(faq));
 			<p class="eyebrow">{naziv}</p>
 			<h1>{naslov}</h1>
 			<p class="lede">{opis}</p>
-			{imaPodelu && (
-				<div class="za-prekidac" role="group" aria-label="Prikaži sadržaj za">
-					<span class="za-labela">Prikaži za:</span>
-					<button type="button" data-izbor="">Sve</button>
-					<button type="button" data-izbor="privreda">Privredna društva</button>
-					<button type="button" data-izbor="gradjani">Fizička lica</button>
-				</div>
+			{mojeSituacije.length > 0 && (
+				<Fragment>
+					{mojeSituacije.map(([id, s]) => <template data-situacija={id} data-naslov={s.naslov} data-uvod={s.uvod} />)}
+					<script is:inline>
+						// Ko je kliknuo na određenu situaciju (?s=...), na vrhu vidi baš nju, a ne opšti naslov oblasti.
+						(function () {
+							var okvir = document.currentScript.parentElement;
+							var id = new URLSearchParams(location.search).get('s');
+							okvir.querySelectorAll('template[data-situacija]').forEach(function (t) {
+								if (t.dataset.situacija !== id) return;
+								okvir.querySelector('h1').textContent = t.dataset.naslov;
+								okvir.querySelector('.lede').textContent = t.dataset.uvod;
+							});
+						})();
+					</script>
+				</Fragment>
 			)}
 			<div class="btn-row">
 				<a class="btn" href={telefonLink}>Pozovite: {kancelarija.telefon}</a>
@@ -90,6 +97,23 @@ if (faq.length) schema.push(faqSchema(faq));
 			</ul>
 		</aside>
 	</section>
+
+	{rizici.length > 0 && (
+		<section class="section section-surface">
+			<div class="wrap">
+				<h2>Na šta treba obratiti pažnju</h2>
+				<ul class="rizici">
+					{rizici.map((r) => (
+						<li data-za={r.za}>
+							{r.za && <span class="rizik-za">{r.za === 'privreda' ? 'Privredna društva' : 'Fizička lica'}</span>}
+							<h3>{r.naslov}</h3>
+							<p>{r.tekst}</p>
+						</li>
+					))}
+				</ul>
+			</div>
+		</section>
+	)}
 
 	{faq.length > 0 && (
 		<section class="section section-surface">
@@ -119,36 +143,9 @@ if (faq.length) schema.push(faqSchema(faq));
 	</section>
 </Base>
 
-<script>
-	// Prekidač "Prikaži za": pamti izbor i sakriva sadržaj druge grupe.
-	const dugmad = document.querySelectorAll<HTMLButtonElement>('.za-prekidac button');
-	const oznaci = () => {
-		const izbor = document.documentElement.getAttribute('data-za-izbor') || '';
-		dugmad.forEach((d) => d.setAttribute('aria-pressed', String(d.dataset.izbor === izbor)));
-	};
-	dugmad.forEach((d) =>
-		d.addEventListener('click', () => {
-			const izbor = d.dataset.izbor || '';
-			if (izbor) document.documentElement.setAttribute('data-za-izbor', izbor);
-			else document.documentElement.removeAttribute('data-za-izbor');
-			try {
-				if (izbor) localStorage.setItem('za', izbor);
-				else localStorage.removeItem('za');
-			} catch (e) {}
-			oznaci();
-		}),
-	);
-	oznaci();
-</script>
-
 <style>
 	:global(html[data-za-izbor='privreda'] [data-za='gradjani']),
 	:global(html[data-za-izbor='gradjani'] [data-za='privreda']) { display: none; }
-	.za-prekidac { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-bottom: 1.75rem; }
-	.za-labela { font-size: 0.9rem; color: var(--muted); margin-right: 0.25rem; }
-	.za-prekidac button { font: inherit; font-size: 0.95rem; font-weight: 500; padding: 0.5rem 1rem; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: var(--ink); cursor: pointer; transition: border-color 0.15s, background 0.15s, color 0.15s; }
-	.za-prekidac button:hover { border-color: var(--accent); color: var(--accent); }
-	.za-prekidac button[aria-pressed='true'] { background: var(--accent); border-color: var(--accent); color: #fff; }
 
 	.area-hero { padding-block: 2.5rem 3.5rem; border-bottom: 1px solid var(--line); background: linear-gradient(180deg, var(--surface), #fff); }
 	@media (min-width: 48rem) { .area-hero { padding-block: 3.5rem 4.5rem; } }
@@ -165,6 +162,14 @@ if (faq.length) schema.push(faqSchema(faq));
 	.services { background: var(--surface); border-radius: var(--radius); padding: 1.75rem; }
 	@media (min-width: 60rem) { .services { position: sticky; top: 6rem; } }
 	.services h2 { font-size: 1.3rem; margin-bottom: 1.1rem; }
+
+	.rizici { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; gap: 2rem 3.5rem; }
+	@media (min-width: 48rem) { .rizici { grid-template-columns: 1fr 1fr; } }
+	.rizici li { border-top: 2px solid var(--accent); padding-top: 1.1rem; }
+	.rizik-za { display: block; font-size: 0.9rem; font-weight: 600; color: var(--accent); margin-bottom: 0.35rem; }
+	:global(html[data-za-izbor]) .rizik-za { display: none; }
+	.rizici h3 { font-size: 1.25rem; margin-bottom: 0.5rem; }
+	.rizici p { margin: 0; color: var(--text); }
 
 	.faq-wrap { max-width: 50rem; }
 	.faq { display: grid; gap: 0.75rem; }

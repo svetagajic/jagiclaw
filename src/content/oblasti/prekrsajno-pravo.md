@@ -1,7 +1,7 @@
 ---
 naziv: Prekršajno pravo
 naslov: Advokat za prekršaje u Beogradu
-seoNaslov: Advokat za prekršaje i prekršajne naloge, Beograd | JagicLaw
+seoNaslov: Advokat za prekršaje i prekršajne naloge, Beograd | Jagić Law
 opis: "Prekršajni nalozi, saobraćajni prekršaji, kazneni poeni i zastupanje pred prekršajnim sudom."
 kratko: Prekršajni nalozi, saobraćajni prekršaji i postupci pred prekršajnim sudom.
 grupa: dodatna

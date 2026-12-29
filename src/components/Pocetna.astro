@@ -4,6 +4,8 @@ import { getCollection } from 'astro:content';
 import KontaktCta from './KontaktCta.astro';
 import { kancelarija, advokati, telefonLink } from '../data/kancelarija';
 import { putevi } from '../data/putevi';
+import { pozadine } from '../data/pozadine';
+import { linkSituacije } from '../data/situacije';
 
 interface Props {
 	en?: boolean;
@@ -22,7 +24,7 @@ const t = en
 	? {
 			eyebrow: 'Law office · Belgrade, Serbia',
 			h1: 'Law in the service of your business',
-			lede: 'We bring law and business together: clear, practical advice that helps you grow, not just avoid risk.',
+			lede: 'Clear, practical legal advice for companies, entrepreneurs and individuals.',
 			upoznajte: 'Meet us',
 			pozovite: `Call ${telefon}`,
 			oNamaEyebrow: 'About us',
@@ -56,7 +58,7 @@ const t = en
 			vise: (ime: string) => `Više o ${ime.startsWith('Luka') ? 'Luki' : 'Damjanu'} →`,
 			pomocEyebrow: 'Kako vam možemo pomoći',
 			pomocNaslov: 'S čim nam se najčešće obraćate?',
-			pomocTekst: 'Izaberite situaciju koja liči na vašu i pročitajte šta radimo i odgovore na najčešća pitanja.',
+			pomocTekst: 'Izaberite situaciju koja liči na vašu i pročitajte kako vam možemo pomoći i na šta treba da obratite pažnju.',
 			koraciEyebrow: 'Kako radimo',
 			koraciNaslov: 'Od prvog poziva do rešenja',
 			koraci: [
@@ -66,24 +68,14 @@ const t = en
 			],
 		};
 
-// Fotografije na vrhu strane (Unsplash licenca, slobodne za komercijalnu upotrebu).
-// Nova slika: dodati <ime>-2000.jpg i <ime>-1200.jpg u public/beograd/ i jedan red ovde.
-const pozadine = [
-	{ slika: 'pobednik', boja: '#17453a', visina: 1125, polozaj: '62% 40%', udesno: true }, // Pobednik na Kalemegdanu, Dimitrije Milenković
-	{ slika: 'ada-most', boja: '#223a94', visina: 1500, polozaj: '50% 45%' }, // Most na Adi, Anton Lukin
-	{ slika: 'ada-reka', boja: '#96301f', visina: 1500, polozaj: '65% 60%' }, // Most na Adi i Sava, Anton Lukin
-	{ slika: 'petlja', boja: '#4f2349', visina: 1500, polozaj: '50% 50%' }, // petlja iz vazduha, Anton Lukin
-	{ slika: 'fasade', boja: '#0d5160', visina: 1333, polozaj: '70% 60%' }, // stare fasade, Mirko B
-];
-
-// Srpski: brzi linkovi ka stranicama oblasti (upitnik)
+// Srpski: brzi linkovi ka stranicama oblasti (upitnik), tekstovi na odredištu su u src/data/situacije.ts
 const brzo = [
-	{ tekst: 'Osnivam privredno društvo', href: '/oblasti/privredno-pravo/' },
-	{ tekst: 'Treba mi ugovor ili pregled ugovora', href: '/oblasti/trgovinsko-pravo/' },
-	{ tekst: 'Dobio sam otkaz', href: '/oblasti/radno-pravo/' },
-	{ tekst: 'Neko mi duguje novac', href: '/oblasti/naplata-potrazivanja/' },
-	{ tekst: 'Stigla mi je tužba', href: '/oblasti/parnicni-postupci/' },
-	{ tekst: 'Treba nam lice za zaštitu podataka', href: '/oblasti/zastita-podataka-o-licnosti/' },
+	{ tekst: 'Osnivam privredno društvo', href: linkSituacije('osnivanje') },
+	{ tekst: 'Treba mi ugovor ili pregled ugovora', href: linkSituacije('ugovor') },
+	{ tekst: 'Dobio sam otkaz', href: linkSituacije('otkaz') },
+	{ tekst: 'Neko mi duguje novac', href: linkSituacije('dug') },
+	{ tekst: 'Stigla mi je tužba', href: linkSituacije('tuzba') },
+	{ tekst: 'Treba nam lice za zaštitu podataka', href: linkSituacije('dpo') },
 ];
 
 // Engleski: usluge za strane klijente (stranice oblasti postoje samo na srpskom)
@@ -101,11 +93,11 @@ const services = [
 
 <!-- 1. NASLOVNI DEO preko fotografije Beograda -->
 <section class="hero">
-	<!-- Pozadina: crno-bele fotografije Beograda. Pri svakom otvaranju početne strane prikazuje se sledeća,
+	<!-- Pozadina: crno-bele fotografije Beograda. Koja je na redu bira skripta u Base.astro (nova pri svakom ulasku i osvežavanju),
 	     a pregledač učitava samo tu jednu. Bez JavaScript-a prikazuje se prva. -->
 	<div class="hero-bg" aria-hidden="true">
 		{pozadine.map((b) => (
-			<template data-boja={b.boja}>
+			<template>
 				<picture class:list={{ udesno: b.udesno }}>
 					<source media="(max-width: 47.99rem)" srcset={`/beograd/${b.slika}-1200.jpg`} />
 					<img src={`/beograd/${b.slika}-2000.jpg`} alt="" width="2000" height={b.visina} fetchpriority="high" style={`object-position: ${b.polozaj}`} />
@@ -116,14 +108,7 @@ const services = [
 			(function () {
 				var okvir = document.currentScript.parentElement;
 				var slike = okvir.querySelectorAll('template');
-				var redni = 0;
-				try {
-					redni = (parseInt(localStorage.getItem('pozadina') || '-1', 10) + 1) % slike.length || 0;
-					localStorage.setItem('pozadina', String(redni));
-				} catch (e) {
-					redni = Math.floor(Math.random() * slike.length);
-				}
-				document.documentElement.style.setProperty('--tema', slike[redni].getAttribute('data-boja'));
+				var redni = Number(document.documentElement.dataset.pozadina) || 0;
 				okvir.appendChild(slike[redni].content.cloneNode(true));
 			})();
 		</script>

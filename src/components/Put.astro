@@ -4,6 +4,7 @@ import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import KontaktCta from './KontaktCta.astro';
 import { putevi } from '../data/putevi';
+import { linkSituacije } from '../data/situacije';
 
 interface Props {
 	koji: 'privreda' | 'gradjani';
@@ -30,7 +31,7 @@ const oblasti = put.oblasti
 			<ul class="quick">
 				{put.situacije.map((s, i) => (
 					<li data-reveal style={`--i: ${i % 3}`}>
-						<a href={`${s.href}?za=${koji}`}>{s.tekst}<span aria-hidden="true">→</span></a>
+						<a href={linkSituacije(s.id, koji)}>{s.tekst}<span aria-hidden="true">→</span></a>
 					</li>
 				))}
 			</ul>

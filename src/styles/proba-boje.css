@@ -1,11 +1,10 @@
 /* PROBA (25. 12. 2026): šareni, malo hipsterski izgled.
-   Ceo izgled je u ovom fajlu. Da se skine: obrisati ovaj fajl, njegov import i class="boje" u src/layouts/Base.astro
-   i svojstvo "boja" u src/components/Pocetna.astro.
-   Glavna boja (--tema) na početnoj zavisi od fotografije koja je na redu. */
+   Ceo izgled je u ovom fajlu. Da se skine: obrisati ovaj fajl, njegov import i class="boje" u src/layouts/Base.astro.
+   Glavna boja sajta je --tema, tirkizna (odluka 29. 12. 2026). Menja se na jednom mestu, ovde ispod. */
 @import '@fontsource-variable/bricolage-grotesque';
 
 html.boje.boje.boje.boje {
-	--tema: #17453a;
+	--tema: #0b6b73;
 	--accent: var(--tema);
 	--accent-hover: color-mix(in srgb, var(--tema) 85%, #000);
 	--accent-soft: color-mix(in srgb, var(--tema) 12%, #fff);
@@ -67,8 +66,8 @@ html.boje.boje.boje.boje {
 	& .pill-list a:hover { background: var(--roze); color: var(--ink); }
 
 	/* Strane oblasti */
-	& .area-hero { background: var(--zalfija); border: 0; }
-	& .area-hero .lede, & .crumbs, & .crumbs a, & .za-labela { color: var(--ink); }
+	& .area-hero { background: color-mix(in srgb, var(--tema) 16%, #fff); border: 0; }
+	& .area-hero .lede, & .crumbs, & .crumbs a { color: var(--ink); }
 	& .area-hero .btn-ghost { background: transparent; }
 
 	/* Kako radimo */

@@ -1,7 +1,7 @@
 ---
 naziv: Naplata potraživanja
 naslov: Naplata potraživanja za privredna društva i fizička lica
-seoNaslov: Advokat za naplatu potraživanja i dugova, Beograd | JagicLaw
+seoNaslov: Advokat za naplatu potraživanja i dugova, Beograd | Jagić Law
 opis: "Neplaćena faktura ili pozajmica koja nije vraćena? Pomažemo da dođete do svog novca."
 kratko: Opomene, pregovori, poravnanja, parnični i izvršni postupak.
 grupa: osnovna

@@ -1,7 +1,7 @@
 ---
 naziv: Bankarska usklađenost
 naslov: Otvaranje računa i KYC procedure
-seoNaslov: Otvaranje računa i KYC za domaća i strana lica | JagicLaw
+seoNaslov: Otvaranje računa i KYC za domaća i strana lica | Jagić Law
 opis: "Pomoć pri otvaranju bankovnih računa i KYC procedurama za domaća i strana privredna društva i fizička lica u Srbiji."
 kratko: Otvaranje računa i KYC procedure za domaća i strana lica.
 grupa: dodatna

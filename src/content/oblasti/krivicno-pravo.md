@@ -1,7 +1,7 @@
 ---
 naziv: Krivično pravo
 naslov: Advokat za krivično pravo u Beogradu
-seoNaslov: Advokat za krivična dela i odbranu, Beograd | JagicLaw
+seoNaslov: Advokat za krivična dela i odbranu, Beograd | Jagić Law
 opis: "Odbrana osumnjičenih i okrivljenih u krivičnom postupku i zastupanje oštećenih."
 kratko: Odbrana u krivičnom postupku i zastupanje oštećenih.
 grupa: dodatna

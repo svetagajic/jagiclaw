@@ -1,7 +1,7 @@
 ---
 naziv: Zaštita potrošača
 naslov: Obaveze trgovaca prema potrošačima
-seoNaslov: Advokat za zaštitu potrošača i obaveze trgovaca, Beograd | JagicLaw
+seoNaslov: Advokat za zaštitu potrošača i obaveze trgovaca, Beograd | Jagić Law
 opis: "Savetovanje trgovaca o obavezama prema potrošačima, reklamacijama i odgovornosti prodavca, i analiza potrošačkih sporova."
 kratko: Savetovanje trgovaca o pravima potrošača, reklamacijama i odgovornosti prodavca.
 grupa: dodatna

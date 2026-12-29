@@ -2,6 +2,7 @@
 import '@fontsource-variable/inter';
 import '../styles/proba-boje.css'; // PROBA šarenog izgleda, vidi uputstvo u fajlu
 import { kancelarija, telefonLink, emailLink } from '../data/kancelarija';
+import { pozadine } from '../data/pozadine';
 
 interface Props {
 	title: string;
@@ -33,7 +34,7 @@ const jezikLink = en ? { href: '/', label: 'SR', title: 'Srpski' } : { href: '/e
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=jl" />
 		<title>{title}</title>
 		<meta name="description" content={description} />
 		<link rel="canonical" href={canonical} />
@@ -53,6 +54,24 @@ const jezikLink = en ? { href: '/', label: 'SR', title: 'Srpski' } : { href: '/e
 		<!-- Oznaka da JavaScript radi: tek tada sakrivamo elemente koji se pojavljuju pri skrolovanju.
 		     Bez JavaScript-a (i za Google) sav sadržaj je vidljiv odmah. -->
 		<script is:inline>document.documentElement.classList.add('js');</script>
+
+		<!-- Svaki ulazak na sajt i svako osvežavanje strane donosi sledeću sliku na početnoj.
+		     Dok posetilac klikće po sajtu (ili ide nazad), slika ostaje ista. -->
+		<script is:inline define:vars={{ broj: pozadine.length }}>
+			var redni = 0;
+			try {
+				var staro = localStorage.getItem('pozadina');
+				var ulaz = (performance.getEntriesByType('navigation')[0] || {}).type;
+				var saSajta = document.referrer.indexOf(location.origin + '/') === 0;
+				var ista = ulaz === 'back_forward' || (ulaz !== 'reload' && saSajta);
+				if (staro !== null) redni = (Number(staro) || 0) + (ista ? 0 : 1);
+				var proba = Number(new URLSearchParams(location.search).get('slika'));
+				if (proba >= 1) redni = Math.floor(proba) - 1;
+				redni = redni % broj;
+				localStorage.setItem('pozadina', redni);
+			} catch (e) {}
+			document.documentElement.dataset.pozadina = redni;
+		</script>
 	</head>
 	<body>
 		{!kancelarija.podaciProvereni && (
@@ -64,7 +83,7 @@ const jezikLink = en ? { href: '/', label: 'SR', title: 'Srpski' } : { href: '/e
 		<header class="site-header">
 			<div class="wrap header-inner">
 				<a class="logo" href={en ? '/en/' : '/'}>
-					<img src="/logo-belo.png" alt={`${kancelarija.naziv}, ${en ? 'home' : 'početna'}`} width="175" height="175" />
+					<img src="/logo/jagic-law-belo.svg" alt={`Jagić Law, ${en ? 'home' : 'početna'}`} width="153" height="36" />
 				</a>
 
 				<nav class="nav" aria-label={en ? 'Main navigation' : 'Glavna navigacija'}>
@@ -96,7 +115,7 @@ const jezikLink = en ? { href: '/', label: 'SR', title: 'Srpski' } : { href: '/e
 		<footer class="site-footer">
 			<div class="wrap footer-grid">
 				<div>
-					<img class="logo-footer" src="/logo-belo.png" alt={kancelarija.naziv} width="175" height="175" loading="lazy" />
+					<img class="logo-footer" src="/logo/jagic-law-belo.svg" alt="Jagić Law" width="187" height="44" loading="lazy" />
 					<p>{en ? 'Law office in Belgrade, Serbia' : `Advokatska kancelarija, ${kancelarija.grad}`}</p>
 					<p>{kancelarija.adresa}, {kancelarija.postanskiBroj} {kancelarija.grad}</p>
 				</div>
@@ -248,7 +267,7 @@ const jezikLink = en ? { href: '/', label: 'SR', title: 'Srpski' } : { href: '/e
 	.site-header :focus-visible, .site-footer :focus-visible { outline-color: #fff; }
 	.header-inner { display: flex; align-items: center; justify-content: space-between; height: 5rem; }
 	.logo { display: block; }
-	.logo img { width: 4.25rem; height: 4.25rem; }
+	.logo img { width: auto; height: 2.25rem; }
 	.nav { display: none; align-items: center; gap: 1.75rem; }
 	.nav a:not(.btn) { color: #dbe3ee; text-decoration: none; font-weight: 500; font-size: 0.98rem; }
 	.nav a:not(.btn):hover, .nav a[aria-current='page'] { color: #fff; }
@@ -271,7 +290,7 @@ const jezikLink = en ? { href: '/', label: 'SR', title: 'Srpski' } : { href: '/e
 	.site-footer p { margin: 0 0 0.35rem; }
 	.footer-grid { display: grid; gap: 2rem; padding-bottom: 2.5rem; }
 	@media (min-width: 48rem) { .footer-grid { grid-template-columns: 2fr 1.5fr 1fr; } }
-	.logo-footer { width: 6rem; height: 6rem; margin: 0 0 0.75rem -0.4rem; }
+	.logo-footer { width: auto; height: 2.75rem; margin: 0 0 1.25rem; }
 	.footer-label { color: #fff; font-weight: 600; margin-bottom: 0.6rem !important; }
 	.footer-bottom { border-top: 1px solid rgba(255, 255, 255, 0.12); padding-block: 1.5rem 6rem; font-size: 0.88rem; color: #8d98a6; }
 	@media (min-width: 52rem) { .footer-bottom { padding-bottom: 2rem; } }

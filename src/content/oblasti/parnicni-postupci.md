@@ -1,7 +1,7 @@
 ---
 naziv: Sudski sporovi
 naslov: Zastupanje u sudskim sporovima
-seoNaslov: Advokat za parnice i sudske sporove, Beograd | JagicLaw
+seoNaslov: Advokat za parnice i sudske sporove, Beograd | Jagić Law
 opis: "Zastupanje u privrednim, radnim, imovinskim i drugim građanskim sporovima, uključujući sporove za naknadu štete, pred sudovima svih instanci."
 kratko: Privredni, radni, imovinski i drugi građanski sporovi pred sudovima, i žalbe.
 grupa: osnovna

@@ -1,7 +1,7 @@
 ---
 naziv: Strani klijenti
 naslov: Pravna podrška stranim licima u Srbiji
-seoNaslov: Pravna podrška strancima i stranim društvima u Srbiji | JagicLaw
+seoNaslov: Pravna podrška strancima i stranim društvima u Srbiji | Jagić Law
 opis: "Dvojezična srpsko-engleska dokumentacija i pravna podrška stranim fizičkim licima i privrednim društvima pri poslovanju u Srbiji."
 kratko: Dvojezična dokumentacija i podrška strancima pri poslovanju u Srbiji.
 grupa: dodatna

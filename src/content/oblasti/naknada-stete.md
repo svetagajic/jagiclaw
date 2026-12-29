@@ -1,7 +1,7 @@
 ---
 naziv: Naknada štete i osiguranje
 naslov: Naknada štete od saobraćajnih nezgoda i osiguravača
-seoNaslov: Advokat za naknadu štete i saobraćajne nezgode, Beograd | JagicLaw
+seoNaslov: Advokat za naknadu štete i saobraćajne nezgode, Beograd | Jagić Law
 opis: "Naknada štete od saobraćajnih nezgoda i drugih događaja, zahtevi prema osiguravačima i sporovi sa osiguranjem."
 kratko: Saobraćajne nezgode i zahtevi prema osiguravačima.
 grupa: dodatna

@@ -1,7 +1,7 @@
 ---
 naziv: IT pravo i digitalno poslovanje
 naslov: Pravna podrška IT i tehnološkim privrednim društvima
-seoNaslov: Advokat za IT pravo i digitalno poslovanje, Beograd | JagicLaw
+seoNaslov: Advokat za IT pravo i digitalno poslovanje, Beograd | Jagić Law
 opis: "Ugovori i pravna podrška za IT i tehnološka privredna društva: saradnja sa pružaocima tehničkih usluga, hosting, odgovornost i obrada podataka na platformama."
 kratko: Ugovori i pravna podrška za IT i tehnološka privredna društva i digitalne usluge.
 grupa: dodatna

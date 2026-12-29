@@ -1,7 +1,7 @@
 ---
 naziv: Poreski postupci
 naslov: Zastupanje u poreskim postupcima
-seoNaslov: Advokat za poreske postupke i žalbe, Beograd | JagicLaw
+seoNaslov: Advokat za poreske postupke i žalbe, Beograd | Jagić Law
 opis: "Zastupanje privrednih društava, preduzetnika i fizičkih lica pred Poreskom upravom, od poreske kontrole do žalbe na poresko rešenje."
 kratko: Zastupanje pred Poreskom upravom, poreska kontrola, osporavanje poreskih obaveza i žalbe.
 grupa: dodatna

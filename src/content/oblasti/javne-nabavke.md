@@ -1,7 +1,7 @@
 ---
 naziv: Javne nabavke
 naslov: Ugovorna dokumentacija za javne nabavke
-seoNaslov: Advokat za javne nabavke i tendere, Beograd | JagicLaw
+seoNaslov: Advokat za javne nabavke i tendere, Beograd | Jagić Law
 opis: "Priprema prateće ugovorne dokumentacije za učešće na tenderima i javnim nabavkama."
 kratko: Ugovorna dokumentacija za učešće na tenderima.
 grupa: dodatna

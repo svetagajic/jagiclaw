@@ -1,7 +1,7 @@
 ---
 naziv: Ugovorno pravo
 naslov: Izrada i pregled ugovora
-seoNaslov: Advokat za ugovore, izrada i pregled ugovora, Beograd | JagicLaw
+seoNaslov: Advokat za ugovore, izrada i pregled ugovora, Beograd | Jagić Law
 opis: "Ugovori za privredna društva i fizička lica: od složenih poslovnih aranžmana do ugovora o imovini i važnim životnim odlukama."
 kratko: Izrada i pregled ugovora, za privredna društva i za fizička lica.
 grupa: osnovna

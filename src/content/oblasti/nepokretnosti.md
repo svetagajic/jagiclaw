@@ -1,7 +1,7 @@
 ---
 naziv: Nepokretnosti i imovinski sporovi
 naslov: Advokat za nepokretnosti i imovinske sporove
-seoNaslov: Advokat za nepokretnosti i eksproprijaciju, Beograd | JagicLaw
+seoNaslov: Advokat za nepokretnosti i eksproprijaciju, Beograd | Jagić Law
 opis: "Imovinski sporovi, provera vlasništva i katastra, kupoprodaja i zakup, kao i faktička eksproprijacija i naknada za zauzeto zemljište."
 kratko: Imovinski sporovi, provera vlasništva, kupoprodaja i zakup, faktička eksproprijacija.
 grupa: dodatna

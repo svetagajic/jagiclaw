@@ -1,7 +1,7 @@
 ---
 naziv: Privredno i korporativno pravo
 naslov: Advokat za privredno pravo i osnivanje društva u Beogradu
-seoNaslov: Advokat za privredno pravo i osnivanje doo, Beograd | JagicLaw
+seoNaslov: Advokat za privredno pravo i osnivanje doo, Beograd | Jagić Law
 opis: "Bilo da je reč o osnivanju društva, promenama u društvu ili njegovom prestanku, pomažemo da svaki korak bude jasan i pravno siguran."
 kratko: Osnivanje društava, i za strane osnivače, promene u APR-u, stvarni vlasnici i likvidacija.
 grupa: osnovna

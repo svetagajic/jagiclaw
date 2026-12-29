@@ -1,7 +1,7 @@
 ---
 naziv: Zaštita podataka o ličnosti
 naslov: Advokat za zaštitu podataka o ličnosti
-seoNaslov: Zaštita podataka o ličnosti i usklađivanje sa ZZPL, Beograd | JagicLaw
+seoNaslov: Advokat za zaštitu podataka o ličnosti, Beograd | Jagić Law
 opis: "Zaštita podataka o ličnosti uređena tako da štiti i ljude čije podatke obrađujete i vaše poslovanje."
 kratko: Lice za zaštitu podataka (DPO), evidencije obrade, politike i ugovori o obradi i deljenju podataka.
 grupa: osnovna
@@ -16,21 +16,19 @@ usluge:
   - Obrada posebno osetljivih podataka, uključujući podatke o zdravlju
   - Politike privatnosti i obaveštenja o obradi za sajtove i aplikacije
   - Edukacije zaposlenih o zaštiti podataka
-faq:
-  - pitanje: Da li nam je potrebno lice za zaštitu podataka o ličnosti?
-    odgovor: "Obavezno je kada je rukovalac organ vlasti, kada osnovne aktivnosti podrazumevaju redovno i sistematsko praćenje lica u velikom obimu, ili kada se u velikom obimu obrađuju posebno osetljivi podaci, na primer o zdravlju. I kada nije obavezno, mnogim društvima se isplati da tu ulogu poveri nekome ko poznaje propise. Te poslove obavljamo i mi."
-  - pitanje: Koje interne dokumente moramo da imamo radi zaštite podataka o ličnosti?
-    odgovor: "Najčešće evidenciju radnji obrade, obaveštenja licima čije podatke obrađujete, interni akt o zaštiti podataka i ugovore sa obrađivačima, na primer sa knjigovodstvom ili IT dobavljačima. Šta je tačno potrebno zavisi od toga koje podatke obrađujete i u koje svrhe, pa počinjemo procenom, a ne šablonima."
-  - pitanje: Da li se zakon odnosi i na mala privredna društva?
-    odgovor: "Da. Zakon se primenjuje na svakoga ko obrađuje podatke o ličnosti, bez obzira na veličinu: podatke kupaca, zaposlenih, korisnika sajta ili aplikacije. Obim obaveza zavisi od toga koje podatke obrađujete, pa malo društvo obično ima manje posla, ali ga ipak ima."
-  - pitanje: Kako da uredimo obradu podataka kada više privrednih društava učestvuje u pružanju iste usluge?
-    odgovor: "Prvo treba utvrditi ulogu svakog učesnika: ko je rukovalac, ko obrađivač, a ko su zajednički rukovaoci. Od toga zavise obaveze i odgovornost svakog od njih. Zatim se te uloge, pristup podacima i odgovornost urede ugovorom o obradi ili deljenju podataka."
-  - pitanje: Da li naš partner iz inostranstva sme da pristupa podacima koje obrađujemo u Srbiji?
-    odgovor: "Pristup iz inostranstva smatra se prenosom podataka. Dozvoljen je bez posebnih uslova ka zemljama za koje je utvrđeno da obezbeđuju primeren nivo zaštite. U ostale zemlje moguć je uz odgovarajuće mere zaštite, najčešće standardne ugovorne klauzule. Pre nego što partner dobije pristup, proveravamo koji osnov važi u vašem slučaju."
-  - pitanje: Šta da radimo ako dođe do curenja podataka?
-    odgovor: "Povredu podataka koja može da ugrozi prava lica rukovalac je dužan da prijavi Povereniku bez nepotrebnog odlaganja, po pravilu najkasnije u roku od 72 sata od kada je za nju saznao. U nekim slučajevima moraju se obavestiti i sama lica čiji su podaci ugroženi. Javite nam se odmah, jer je rok kratak."
-  - pitanje: Mi smo strano privredno društvo koje nudi usluge građanima Srbije. Da li nas se ovo tiče?
-    odgovor: "Može da vas se tiče. Zakon se pod određenim uslovima primenjuje i na rukovaoce koji nemaju sedište u Srbiji, ako nude robu ili usluge licima u Srbiji ili prate njihovo ponašanje. Takva društva po pravilu moraju da odrede svog predstavnika u Srbiji."
+rizici:
+  - naslov: "Zakon obavezuje i mala privredna društva"
+    tekst: "Obaveze ne zavise samo od broja zaposlenih, već i od toga koje podatke obrađujete i koliko često. Izuzetak za manja društva je uži nego što se obično misli i ne važi, na primer, kada obrada nije povremena."
+  - naslov: "Saglasnost nije uvek pravi osnov za obradu"
+    tekst: "Lice može da opozove saglasnost u svakom trenutku, a vi morate da dokažete da je bila data. Kada se obrada osloni na pogrešan osnov, i ostala dokumentacija počiva na pogrešnoj pretpostavci."
+  - naslov: "Podaci koje poveravate drugima ostaju i vaša odgovornost"
+    tekst: "Knjigovodstvo, IT podrška i drugi dobavljači često obrađuju podatke u vaše ime. Zakon za takav odnos traži pisani ugovor određene sadržine, a običan ugovor o usluzi najčešće ne pokriva sve što je propisano."
+  - naslov: "Pristup iz inostranstva može biti prenos podataka"
+    tekst: "Podaci mogu ostati na serveru u Srbiji, a da se pristup stranog partnera ipak smatra prenosom u drugu zemlju. Od zemlje iz koje se pristupa zavisi da li su potrebne dodatne mere zaštite."
+  - naslov: "Kada dođe do curenja podataka, rok se meri satima"
+    tekst: "Povreda koja može da ugrozi prava lica prijavljuje se Povereniku bez nepotrebnog odlaganja, po pravilu u roku od 72 sata od saznanja. Društvo koje nije unapred odredilo ko i kako postupa teško može da ispoštuje taj rok."
+  - naslov: "Zakon može da važi i za strana privredna društva"
+    tekst: "Društvo bez sedišta u Srbiji može imati obaveze po našem zakonu ako nudi robu ili usluge licima u Srbiji ili prati njihovo ponašanje. Tada je po pravilu dužno da odredi i svog predstavnika u Srbiji."
 ---
 
 Gotovo svako privredno društvo obrađuje podatke o ličnosti: podatke zaposlenih, kupaca, korisnika sajta ili aplikacije. Zakon o zaštiti podataka o ličnosti propisuje kako se ti podaci smeju prikupljati, čuvati i deliti, a za propuste predviđa i novčane kazne.

@@ -18,8 +18,10 @@ const oblasti = defineCollection({
 		grupa: z.enum(['osnovna', 'dodatna']),
 		redosled: z.number(),
 		// Kada se stavka tiče samo jedne grupe, piše se kao { tekst: ..., za: privreda | gradjani }.
-		// Takva stavka se krije kada posetilac izabere drugu grupu (prekidač na vrhu strane).
+		// Takva stavka se krije kada posetilac dođe sa kartice za drugu grupu (?za=... u adresi).
 		usluge: z.array(z.union([z.string(), z.object({ tekst: z.string(), za: za })])).min(1),
+		// Deo "Na šta treba obratiti pažnju": kratki rizici, bez gotovih rešenja. Postepeno zamenjuje faq (Česta pitanja).
+		rizici: z.array(z.object({ naslov: z.string(), tekst: z.string(), za: za.optional() })).default([]),
 		faq: z.array(z.object({ pitanje: z.string(), odgovor: z.string(), za: za.optional() })).default([]),
 	}),
 });
